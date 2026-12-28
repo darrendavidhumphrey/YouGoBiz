@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="/styles.css">
   <style>
     .app-hero { padding: 70px 0 90px; overflow: hidden; }
+    .app-hero-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
     .app-copy { max-width: 700px; margin-inline: auto; text-align: center; }
     .app-copy .eyebrow, .app-copy .hero-actions { justify-content: center; }
     .app-copy .hero-description, .app-copy .hero-support { margin-inline: auto; }
     .app-availability { max-width: 510px; margin: 20px auto 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .app-hero-image { width: 100%; max-width: 570px; margin-inline: auto; }
     .app-guide { background: white; }
     .app-guide h2 { margin-bottom: 36px; }
     .app-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -24,6 +26,9 @@
     .app-step h3 { margin: 20px 0 12px; font-size: 22px; letter-spacing: -.04em; }
     .app-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .app-note { max-width: 850px; margin: 30px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    @media (max-width: 850px) {
+      .app-hero-layout { grid-template-columns: 1fr; gap: 35px; }
+    }
     @media (max-width: 700px) {
       .app-hero { padding: 45px 0 70px; }
       .app-steps { grid-template-columns: 1fr; gap: 13px; }
@@ -48,7 +53,7 @@
 
   <main id="main">
     <section class="app-hero">
-      <div class="shell">
+      <div class="shell app-hero-layout">
         <div class="app-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR GAME-NIGHT CONTROL CENTER</p>
           <h1>Get <span>YouGo Hub<span class="period">.</span></span></h1>
@@ -57,8 +62,9 @@
           <div class="hero-actions">
             <a class="button button-dark" href="/hubapp/index.html">Install YouGo Hub</a>
           </div>
-          <p class="app-availability">Use Chrome or Edge on other compatible browser a compatible device with Bluetooth. iPhone and iPad browsers do not support the Web Bluetooth connection YouGo Hub needs.</p>
+          <p class="app-availability">Use Chrome or Edge on other compatible browser a compatible device with Bluetooth.</p>
         </div>
+        <img class="app-hero-image" src="/assets/hub-tablet.webp" width="570" height="342" alt="YouGo Hub's turn tracker displayed on a tablet.">
       </div>
     </section>
 
