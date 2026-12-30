@@ -1,5 +1,20 @@
 This is the repository for the yougo.biz website.
 
+## Printed device case
+
+`3d files/ParametericCase.scad` generates the device case. Its lid hinge axis
+is at the lid rim so the rim seats on the base's alignment shoulder when pinned.
+The latch uses the same seating datum to align its 1.2 mm hook with a matching
+45-degree catch and 0.25 mm clearance.
+The `closed` and `open` previews use that shared axis. Reprint both the base
+and lid for the updated catch and hinge, and regenerate any saved 3MF/STL
+exports; existing exports are not updated automatically. The case is 6 mm deeper,
+with the added space ahead of the front row for lid clearance. Reprint the base,
+lid, and logo inlay for the revised depth. Device pocket dimensions are unchanged.
+The lid uses 3.5 mm nominal headroom; accounting for the alignment-lip overlap,
+the total internal height is 47.7 mm.
+The lid artwork is rotated 180 degrees; regenerate both lid and inlay exports.
+
 ## YouGo Hub and deployment
 
 The install landing page is `https://yougo.biz/app`. YouGo Hub is a Flutter
@@ -29,3 +44,44 @@ The website sync uses `--delete` for the
 other site files. The CloudFront cache policy must honor origin revalidation
 headers (minimum TTL zero) for Hub updates. Deployment requires configured AWS
 credentials and changes the live site.
+
+## Firmware releases
+
+The Hub checks `https://yougo.biz/firmware/latest.json` and downloads only after
+the user approves. Firmware images live under versioned `/firmware/releases/`
+URLs; never replace a published version with a different image.
+
+Build and sign the touchscreen application in your ESP-IDF environment, keeping
+the RSA-3072 signing key outside all repositories. Keep using the same key for
+every release; the OTA bootstrap trusts it. Then verify and prepare the release:
+
+```powershell
+.\prepare-firmware.ps1 -ImageFile ..\YouGoFirmware\apps\waveshare\build\yougo_waveshare.bin `
+    -VerificationKey C:\path\outside-repositories\yougo-signing-public.pem
+```
+
+Use an environment containing the ESP-IDF `espsecure` command, supply its
+path with `-EspSecureCommand`, or use `-PythonCommand python` to invoke
+`python -m espsecure` in your ESP-IDF environment. Add `-Publish` to upload the verified image,
+publish the manifest last, and invalidate the manifest's CloudFront cache.
+This does not build, sign, flash, or deploy the Hub. If the Hub and website
+origins differ (for example, local development), configure CORS for the
+firmware paths. The hosted Hub on yougo.biz uses same-origin requests.
+
+For the one-command workflow, use `upload_gui_firmware.bat` in the parallel
+YouGoFirmware repository. Its default verifies and uploads the already-signed
+GUI build. To sign an unsigned image before uploading, pass the private key,
+the image path and `/sign`:
+
+```bat
+upload_gui_firmware.bat "C:\YouGoKeys\yougo-signing-private.pem" "C:\Releases\yougo-0.2.6-unsigned.bin" /sign
+```
+
+Keep keys outside all repositories, and keep using the bootstrap's signing key.
+Increase `version.txt` before each new firmware release; local and remote
+version collisions are rejected. Identical already-published images can be
+verified and their manifest republished without overwriting the immutable binary.
+The publisher uploads only firmware paths, never signing keys or unrelated site
+files. AWS credentials need permission to inspect/create release objects, write
+the manifest, and invalidate CloudFront. Publishing does not update devices:
+the Hub still asks users to approve the download and group update separately.
