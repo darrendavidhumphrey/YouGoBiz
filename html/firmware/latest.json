@@ -3,8 +3,8 @@
   "product": "yougo-waveshare-480",
   "chip": "esp32c6",
   "signed": true,
-  "version": "0.3.4",
-  "url": "https://yougo.biz/firmware/releases/0.3.4/yougo-waveshare.bin",
-  "size": 2035712,
-  "sha256": "d3f0d93b05e847e1ef703fdf927651845655598b7160bb5c30ad07d6acdd467c"
+  "version": "0.4.0",
+  "url": "https://yougo.biz/firmware/releases/0.4.0/yougo-waveshare.bin",
+  "size": 2101248,
+  "sha256": "62e06a9a5520edbda0e6cdb872af2b7d17af14853992a456ff6e79e1f825c82f"
 }
