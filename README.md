@@ -17,6 +17,31 @@ The lid artwork is rotated 180 degrees; regenerate both lid and inlay exports.
 
 ## YouGo Hub and deployment
 
+### Screenshot artwork
+
+Refresh screenshot-derived images before building and deploying the Hub:
+
+- Regenerate every firmware view with
+  `..\YouGoFirmware\tools\lvgl-screen-capture\capture-all.ps1`. The complete
+  native-resolution PNG/PPM set is in that repository's
+  `build\lvgl-screen-capture\captures`.
+- Copy the active/waiting PNGs into the Hub's `assets\firmware`, then use its
+  opt-in `test\artwork_capture_test.dart` to export the current welcome artwork
+  and connected tracker (see the Hub README for the command).
+- Convert `..\YouGoHub\build\artwork\welcome-artwork.png` to the website's
+  920 x 713 lossless `html\assets\welcome-artwork.webp`. The tablet crop from
+  that same capture is `html\assets\hub-tablet.webp` at 570 x 323.
+- Refresh the saved scene textures and render
+  [Waddle Waddle - Blue Player View](scenes/waddle-waddle-preview/README.md).
+  Preserve version 1's references; the website uses
+  `html\assets\waddle-waddle-scene-v2.webp`, generated at 1920 x 1080 from the
+  3840 x 2160 `ReferenceImages\waddle-waddle-scene-v2.png`.
+
+Firmware screen textures are actual firmware/LVGL output; Hub artwork is
+captured from actual widgets with simulated player data. Neither is a live
+hardware connection. Keep image dimensions in the HTML consistent with the
+generated assets.
+
 The install landing page is `https://yougo.biz/app`. YouGo Hub is a Flutter
 web app, served at `/hubapp/index.html`; browsers offer installation rather
 than a separate app-store download. Web Bluetooth requires HTTPS, a compatible

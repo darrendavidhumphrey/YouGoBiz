@@ -56,9 +56,22 @@ brightness is reduced for a less glaring appearance.
 ## Ray-traced final scene
 
 Version 1's full-resolution render is preserved at
-`..\..\ReferenceImages\waddle-waddle-scene-v1.png`. The website uses the
+`..\..\ReferenceImages\waddle-waddle-scene-v1.png`, together with its WebP.
+The website now uses version 2's refreshed firmware and Hub screens:
+`..\..\ReferenceImages\waddle-waddle-scene-v2.png` and the
 1920 x 1080 lossless WebP at
-`..\..\html\assets\waddle-waddle-scene-v1.webp`.
+`..\..\html\assets\waddle-waddle-scene-v2.webp`.
+
+Before rendering, regenerate the firmware repository's
+`build\lvgl-screen-capture\captures` using
+`tools\lvgl-screen-capture\capture-all.ps1`. Copy `coordinator-active.png` into
+`files\firmware-active.png` and `waiting.png` into `files\firmware-waiting.png`,
+preserving their native 480 x 480 resolution. The active blue device is the
+coordinator; the other two devices are stations. Export the actual Hub widgets
+with the Hub repository's opt-in `test\artwork_capture_test.dart` (see its
+README), then copy `build\artwork\yougo-hub-tv.png` into
+`files\yougo-hub-tv.png`. These captures use deterministic simulated data,
+not a live device connection.
 
 To re-render the saved scene, open `final-scene.blend` in Blender 4.5.18 LTS
 or a compatible version. Enable an NVIDIA OptiX device in Blender's Cycles
