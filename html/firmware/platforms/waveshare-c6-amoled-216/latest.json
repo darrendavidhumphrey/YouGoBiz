@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "product": "waveshare-c6-amoled-216",
+  "platformId": 1,
+  "chip": "esp32c6",
+  "project": "yougo_ws_c6_216",
+  "signed": true,
+  "version": "0.5.4",
+  "url": "https://yougo.biz/firmware/releases/waveshare-c6-amoled-216/0.5.4/firmware.bin",
+  "size": 2101248,
+  "sha256": "c786514650a9682e97d9ddf84c7916da6e5ef2a69b77db9bedbf1153e892919e"
+}

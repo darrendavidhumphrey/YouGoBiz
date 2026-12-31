@@ -72,22 +72,28 @@ credentials and changes the live site.
 
 ## Firmware releases
 
-The Hub checks `https://yougo.biz/firmware/latest.json` and downloads only after
-the user approves. Firmware images live under versioned `/firmware/releases/`
-URLs; never replace a published version with a different image.
+Each platform has an independent schema-2 manifest at
+`https://yougo.biz/firmware/platforms/<product>/latest.json` and immutable
+images at `/firmware/releases/<product>/<version>/firmware.bin`. Products are
+`waveshare-c6-amoled-216` (platform ID 1, ESP32-C6) and
+`waveshare-s3-amoled-216` (platform ID 2, ESP32-S3). Publishing one does not
+change the other. The legacy `firmware/latest.json` is no longer generated;
+remove that object on the next website deployment. Never replace a release.
 
 Build and sign the touchscreen application in your ESP-IDF environment, keeping
 the RSA-3072 signing key outside all repositories. Keep using the same key for
 every release; the OTA bootstrap trusts it. Then verify and prepare the release:
 
 ```powershell
-.\prepare-firmware.ps1 -ImageFile ..\YouGoFirmware\apps\waveshare\build\yougo_waveshare.bin `
+.\prepare-firmware.ps1 -Platform c6-216 -ImageFile ..\YouGoFirmware\apps\waveshare\build\c6-216\yougo_ws_c6_216.bin `
     -VerificationKey C:\path\outside-repositories\yougo-signing-public.pem
 ```
 
 Use an environment containing the ESP-IDF `espsecure` command, supply its
 path with `-EspSecureCommand`, or use `-PythonCommand python` to invoke
-`python -m espsecure` in your ESP-IDF environment. Add `-Publish` to upload the verified image,
+`python -m espsecure` in your ESP-IDF environment. The publisher checks chip,
+project identity, signature and the shared firmware version before staging.
+Use `-Platform s3-216` for the S3 image. Add `-Publish` to upload the verified image,
 publish the manifest last, and invalidate the manifest's CloudFront cache.
 This does not build, sign, flash, or deploy the Hub. If the Hub and website
 origins differ (for example, local development), configure CORS for the
@@ -99,7 +105,7 @@ GUI build. To sign an unsigned image before uploading, pass the private key,
 the image path and `/sign`:
 
 ```bat
-upload_gui_firmware.bat "C:\YouGoKeys\yougo-signing-private.pem" "C:\Releases\yougo-0.2.6-unsigned.bin" /sign
+upload_gui_firmware.bat c6-216 "C:\YouGoKeys\yougo-signing-private.pem" "C:\Releases\yougo-0.2.6-unsigned.bin" /sign
 ```
 
 Keep keys outside all repositories, and keep using the bootstrap's signing key.
@@ -110,3 +116,6 @@ The publisher uploads only firmware paths, never signing keys or unrelated site
 files. AWS credentials need permission to inspect/create release objects, write
 the manifest, and invalidate CloudFront. Publishing does not update devices:
 the Hub still asks users to approve the download and group update separately.
+S3 has a separate build profile and board adapter. Validate the user-built
+image on real S3 hardware before publishing; publishing support alone does not
+certify hardware operation.

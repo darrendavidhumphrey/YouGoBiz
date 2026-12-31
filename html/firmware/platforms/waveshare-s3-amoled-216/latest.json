@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "product": "waveshare-s3-amoled-216",
+  "platformId": 2,
+  "chip": "esp32s3",
+  "project": "yougo_ws_s3_216",
+  "signed": true,
+  "version": "0.5.4",
+  "url": "https://yougo.biz/firmware/releases/waveshare-s3-amoled-216/0.5.4/firmware.bin",
+  "size": 1773568,
+  "sha256": "b51053feb2ce25b83badafbc093f1d5d00c31fa49ae867e74e4cd180b73a0738"
+}
