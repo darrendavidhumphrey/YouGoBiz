@@ -62,6 +62,13 @@ deleting older build artifacts. Rebuild and prepare again after Hub changes.
 For local testing, serve `html` over HTTP and open `/app/`. The site's
 CloudFront clean-URL rule also maps `/app` to `app/index.html`.
 
+To deploy only the Hub without deleting or changing other site files, run
+`.\deploy-hub.bat` after building the release. It prepares the Hub, uploads its
+files with revalidation headers and the correct WebAssembly content type, and
+requests a CloudFront invalidation for `/hubapp/*`. It requires PowerShell 7
+(`pwsh`), the AWS CLI, and configured deployment credentials. The script uses
+the `yougo-publisher` AWS profile unless `AWS_PROFILE` is already set.
+
 `redeploy.bat` requires PowerShell 7 (`pwsh`) and the AWS CLI. It prepares the
 Hub, syncs the website to the existing S3 bucket,
 uploads the Hub with revalidation headers, and invalidates CloudFront.
