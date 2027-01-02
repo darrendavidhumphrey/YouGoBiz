@@ -25,7 +25,7 @@ if ($precache.version -ne 1 -or -not $precache.entries) {
 $entries = @{}
 foreach ($entry in $precache.entries) {
     $url = [string]$entry.url
-    if ($url -notmatch '^[A-Za-z0-9._/-]+$' -or
+    if ($url -notmatch '^[A-Za-z0-9._,/-]+$' -or
         $url.StartsWith('/') -or ($url -split '/') -contains '..' -or
         $entry.hash -notmatch '^[a-f0-9]{8}$' -or $entries.ContainsKey($url)) {
         throw "Invalid Hub offline manifest entry: $url"
